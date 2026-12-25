@@ -166,8 +166,8 @@ async function getRoutes() {
     searchWiki({ grtnRedirects: true }),
   ]);
   const pages = [
-    ...shortcuts.result.data.results,
-    ...redirects.result.data.results,
+    ...shortcuts.results,
+    ...redirects.results,
   ];
 
   const routes: RedirectRoute[] = [];
@@ -197,9 +197,9 @@ async function getRoutes() {
 
 async function searchWiki(query: any) {
   const response = await fetch(
-    "https://wiki.creatorsgarten.org/api/contentsgarten/search?" +
+    "https://wiki.creatorsgarten.org/api/wiki/pages?" +
       new URLSearchParams({
-        input: JSON.stringify({ match: query }),
+        q: JSON.stringify({ match: query }),
       }),
     { cf: { cacheTtl: 15 } }
   );
