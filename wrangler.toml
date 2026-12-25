@@ -3,6 +3,10 @@ main = "src/index.ts"
 compatibility_date = "2023-05-07"
 account_id = "160d4d33acd4258d2d67c59d7123a282"
 
+# grtn.org is set in the Cloudflare dashboard. Without this, a deployment also
+# looks up the workers.dev address, which a token for only this Worker cannot do.
+workers_dev = false
+
 # Keep the variables that are set in the Cloudflare dashboard.
 keep_vars = true
 
